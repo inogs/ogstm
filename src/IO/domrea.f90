@@ -283,7 +283,7 @@
 !  ---------------------------------------------------------------------
 
       allocate(boundaries)
-      call bc_set(boundaries, "boundaries.nml")
+      call bc_set_default(boundaries, "boundaries.nml")
 
 ! ----------------------------------------------------------------------
 !  END BC_REFACTORING SECTION

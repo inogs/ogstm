@@ -29,6 +29,8 @@ MODULE TREd_var_MP
         use DA_mem
         use mpi_str, only: Var3DCommunicator
         use petscvec, only: PETSC_COMM_WORLD, PETSC_NULL_CHARACTER
+        ! In recent PETSc releases PetscErrorCode is integer(kind=C_INT32_T)
+        use, intrinsic :: iso_c_binding, only: C_INT32_T
 #if PETSC_VERSION_GE(3,17,0)
         use petscsys, only: PetscInitialize
 #endif

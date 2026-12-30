@@ -32,11 +32,9 @@ module bc_set_mod
         procedure :: bc_set_destructor
     end type bc_set
 
-    interface bc_set
-        module procedure bc_set_default
-    end interface bc_set
-
-    public :: bc_set
+    ! bc_set_default is a subroutine: it cannot be in a generic interface with
+    ! the name of the type bc_set, which can contain only functions
+    public :: bc_set, bc_set_default
 
 contains
 

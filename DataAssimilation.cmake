@@ -51,8 +51,8 @@ elseif (MPI_Fortran_COMPILER MATCHES "mpiifx.*")
   set (CMAKE_Fortran_FLAGS_DEBUG   " -O0 -g -cpp -CB -check all -traceback -gen-interfaces -warn interfaces -fpe0 -extend-source")
 elseif (MPI_Fortran_COMPILER MATCHES "mpif90.*")
   # mpif90
-  set (CMAKE_Fortran_FLAGS_RELEASE " -O2  -fimplicit-none -cpp  -ffixed-line-length-0")
-  set (CMAKE_Fortran_FLAGS_DEBUG   " -O0 -g -Wall -Wextra -cpp -fbounds-check -fimplicit-none -ffpe-trap=invalid,overflow -pedantic")
+  set (CMAKE_Fortran_FLAGS_RELEASE " -O2 -fimplicit-none -cpp -ffree-line-length-none -ffixed-line-length-none")
+  set (CMAKE_Fortran_FLAGS_DEBUG   " -O0 -g -Wall -Wextra -cpp -fbounds-check -fimplicit-none -ffpe-trap=invalid,overflow -pedantic -ffree-line-length-none -ffixed-line-length-none")
 else ()
   message ("CMAKE_Fortran_COMPILER full path: " ${CMAKE_Fortran_COMPILER})
   message ("Fortran compiler: " ${Fortran_COMPILER_NAME})
@@ -82,6 +82,12 @@ endforeach()
 # model: recent CMake versions take them as Fortran sources, but they must not
 # be compiled in the library
 list (FILTER FORTRAN_SOURCES EXCLUDE REGEX "\\.f03$")
+
+# The dependencies of the Fortran sources are searched only among the files
+# of ogstm: the Fortran scanner of cmake does not understand the include
+# guards of the PETSc headers (#if !defined(...)), and it would include them
+# recursively forever (the variable is used by CMake >= 3.20)
+set (CMAKE_DEPENDS_IN_PROJECT_ONLY ON)
 
 #building
 add_library( ogstm_lib ${FORTRAN_SOURCES})
